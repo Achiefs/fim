@@ -14,4 +14,5 @@ fim.db
 *.log
 Not_defined
 tmp/
-.DS_Storerulite-scan/target/
+.DS_Store
+rulite-scan/target/
