@@ -15,3 +15,4 @@ fim.db
 Not_defined
 tmp/
 .DS_Store
+rulite-scan/target/

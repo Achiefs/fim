@@ -1,0 +1,14 @@
+[package]
+name = "fim-rulite-scan"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental optional rullite snapshot backend for FIM's file-inventory scan queries (SQLite stays default and source of truth)."
+license = "GPL-3.0-or-later"
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }
+rulite-kernels = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "b254592b6a29ce7afd4150eb2bbd7a9f671754b6" }
+rulite-columns = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "b254592b6a29ce7afd4150eb2bbd7a9f671754b6" }
+
+[profile.release]
+opt-level = 3

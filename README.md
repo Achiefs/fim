@@ -125,3 +125,17 @@ We welcome feedback and contributions!
 ## 📄 License
 
 This project is distributed under the terms of the [GNU General Public License v3](https://github.com/Achiefs/fim/blob/main/LICENSE).
+
+## Experimental: rullite snapshot backend for scan queries
+
+The `rulite-scan/` crate is an optional, standalone experiment:
+it snapshots the `files` table into
+[rullite](https://github.com/AIKitLLC/rul-sqlite) columns and
+answers FIM's scan-side queries (directory inventory, table
+stats, per-directory group-by) with columnar kernels. It is not
+wired into the daemon and changes no default behaviour; SQLite
+remains the source of truth. Measured at 200k files with an
+exact-equality gate against FIM's own SQL: W1 prefix inventory
+6.9–17.6×, W2 stats 58–60×, W3 group-by 66–106×, point lookups
+unchanged (no claim). Full scoped report:
+`rulite-scan/RULITE_BENCH.md`.
